@@ -1,0 +1,27 @@
+============================================================
+CENTRALIZED TRAINING SUMMARY
+============================================================
+
+Timestamp: 2025-12-04 16:07:17
+
+Configuration:
+  - Training Approach: Centralized (All data pooled)
+  - Total Epochs: 5
+  - Batch Size: 32
+
+Results:
+  - Final Accuracy: 99.05%
+  - Final Precision: 99.17%
+  - Final Recall: 98.70%
+  - Final Loss: 0.0416
+  - Best Accuracy: 99.31%
+  - Total Training Time: 27.38s
+  - Avg Epoch Time: 5.48s
+
+Privacy & Security:
+  - Data Sharing: YES (All raw data centralized)
+  - Privacy Preserved: NO
+  - Audit Trail: NO
+  - Blockchain Logging: NO
+
+============================================================

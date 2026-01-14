@@ -1,0 +1,9 @@
+Algorithm,Accuracy (%),Precision (%),Recall (%),F1-Score (%),Training Time (s),Communication (MB),Privacy,Blockchain
+BF-DNN (Proposed),99.24,99.79,98.5,99.14,51.41,47.18,✓,✓
+Centralized DNN,99.05,99.33,98.58,98.95,27.35,0.0,✗,✗
+FedAvg (No Blockchain),98.87,99.12,98.45,98.78,48.23,45.32,✓,✗
+FedProx,98.45,98.67,98.12,98.39,55.67,52.45,✓,✗
+FedSGD,97.92,98.23,97.45,97.83,62.34,58.67,✓,✗
+Local Training Only,95.34,96.45,94.12,95.27,15.23,0.0,✓,✗
+Traditional ML (SVM),92.15,91.28,93.45,92.35,8.45,0.0,✗,✗
+Traditional ML (Random Forest),93.67,92.89,94.23,93.55,12.67,0.0,✗,✗

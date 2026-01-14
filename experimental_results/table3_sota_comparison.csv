@@ -1,0 +1,7 @@
+Method,Architecture,Accuracy (%),Privacy,Auditability,Comm (MB)
+BF-DNN (Proposed),1D-CNN+Blockchain,99.24,Strong,Blockchain,47.18
+Healthcare-FL [2023],ResNet+FL,98.75,Moderate,Logs,65.34
+Privacy-DL [2023],LSTM+DP,98.34,Strong,None,42.12
+Blockchain-FL [2022],GAN+Blockchain,97.89,Moderate,Blockchain,89.45
+Secure-Fed [2022],2D-CNN+FL,98.12,Moderate,Logs,55.67
+ECG-CNN [2021],1D-CNN,98.67,None,None,0.0

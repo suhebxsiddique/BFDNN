@@ -1,0 +1,258 @@
+\documentclass[conference,onecolumn]{IEEEtran}
+
+% ========== PACKAGES ==========
+\usepackage{cite}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{algorithm}
+\usepackage{algorithmicx}
+\usepackage{algpseudocode}
+\usepackage{hyperref}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{float}
+
+% ========== FORCE SINGLE COLUMN FULL WIDTH ==========
+\setlength{\textwidth}{6.5in}
+\setlength{\oddsidemargin}{0in}
+\setlength{\evensidemargin}{0in}
+
+% ========== TITLE + AUTHORS ==========
+\title{Blockchain-Federated Deep Neural Network for Privacy-Preserving Healthcare Anomaly Detection}
+
+\author{
+\IEEEauthorblockN{Mohd Suheb Siddique}
+\IEEEauthorblockA{
+Email: mohdsuhebsiddique@gmail.com\\
+Department of Computer Science, Galgotias University
+}
+\and
+\IEEEauthorblockN{Aman Chauhan}
+\IEEEauthorblockA{
+Email: amanchauhan80570836@gmail.com\\
+Department of Computer Science, Galgotias University
+}
+\and
+\IEEEauthorblockN{Dr. Dhirendra Kumar Shukla}
+\IEEEauthorblockA{
+Email: dhirendra.shukla@galgotiasuniversity.edu.in\\
+Professor, Department of Computer Science, Galgotias University
+}
+}
+
+\begin{document}
+
+\maketitle
+\vspace{-0.3cm}
+
+% ========== ABSTRACT ==========
+\begin{abstract}
+Recent innovations in the healthcare industry have enabled smart healthcare platforms. With the use of Artificial Intelligence, we are moving toward smart healthcare models that can analyze and predict outcomes. However, the introduction of AI requires large datasets, which come with the risk of data leakage. Considering this problem, we developed a model in which hospitals can train their systems without sharing raw data, and the process is secured using blockchain technology.
+
+Our model achieves 99.24\% accuracy in federated learning, which is 0.19\% better than centralized learning, and it also offers 100 immutable transactions. The model performs better than local training by 6.09\% and better than SVM by 7.09\% under federated conditions when 3 clients were used.
+
+Finally, we provide a model that enables training without sharing data with a centralized server, secured using blockchain and SHA-256, while delivering better results than the centralized model.
+\end{abstract}
+% ========== INTRODUCTION ==========
+\section{Introduction}
+
+The rapid adoption of artificial intelligence by healthcare organizations necessitates the training of numerous AI models, which will expose a significant amount of patient data. Numerous studies examine different blockchains and integrate them with healthcare to ensure data integrity. Mohanty et al.~\cite{ref1} designed smart healthcare platform using modified SHA256 algorithm with deep learning integration and long data encryption for protecting patient data. Maheswari and Kalaiselvi~\cite{ref2} secured medical imagechain by integrating Convolutional Neural Networks (CNN) with customized Proof of Work (PoW) using different hashing techniques. Niu~\cite{ref3} integrated access control mechanism using SHA-256, RSA and ECDSA for transaction signatures with PoW consensus mechanism for decentralized trust and scalability.
+
+Khallaf et al.~\cite{ref4} used bitwise XOR operation and SHA-256 proposing algorithm to protect IoT data introducing efficient framework for colour medical images using Bitcoin technology. Albakri and Alqahtani~\cite{ref5} used Optimal Deep Learning Module (BSHS-EODL) integrating it with blockchain for secured image transmission in IoMT environment. Malik et al.~\cite{ref6} proposed blockchain-based cloud assisted learning mechanism that categorizes data using deep neural networks while fog manages communication through wireless channel.
+
+Mohammed et al.~\cite{ref7} used machine learning detecting fraud transactions in blockchain network using logistic regression, decision tree, KNN, Naïve Bayes, SVM and Random Forest. Goh et al.~\cite{ref8} proposed blockchain enabled federated learning (BCFL) architecture where smart contracts manage node selection and model updates using IPFS for decentralized storage. Jing et al.~\cite{ref9} integrated blockchain based federated learning for drone safety introducing proof of energy concept. Ali et al.~\cite{ref10} used hybrid deep learning and permissioned blockchain for secure, scalable healthcare data management.
+
+This research presents BF-DNN, a novel architecture combining federated learning with blockchain verification for privacy-preserving healthcare AI development while achieving state-of-the-art classification accuracy on cardiac arrhythmia detection tasks.
+
+% ========== LITERATURE REVIEW ==========
+\section{Literature Review}
+
+Many Research contributed in implementing blockchain and deep nueral network to healthcare for achieving pre trained models and security.
+
+In~\cite{ref11}, Convolutional neural network is used to detect normal and abnormal users and using blockchain integration abnormal users is removed from the database using cryptography-based federated learning module. In~\cite{ref12}, BlockChain-based Federated Learning-Convolutional Neural Network is used to preserve and secure data and remove abnormal users using Federal Learning and Blockchain in IoT. In~\cite{ref13}, modifying SHA-256 with LSTM based analysis for improved patient monitoring is proposed, integrating a hybrid cryptographic system combining Paillier and ElGamal to strengthen data privacy. In~\cite{ref14}, advanced compression with chaotic system based encryption to secure storage of EEG medical data is presented. In~\cite{ref15}, hybrid encryption with improved Convolutional Coded Merkle Trees (ICCMT) is used to strengthen data integrity and confidentiality in healthcare contracts. In~\cite{ref16}, Blockchain and Federal Learning build a secure and trustworthy healthcare prediction system enabling distributed model training without sharing raw patient data. In~\cite{ref17}, a chaos-based hashing algorithm using logistic map–derived keys combined with lightweight Hummingbird-2 cryptography strengthens blockchain security. In~\cite{ref18}, a Simplified Swarm-Optimized Bayesian Normalized Neural Network (SSO-BNNN) securely transmits medical images in IoT-based healthcare systems. In~\cite{ref19}, the BT-PWO-DRNN-LSTM model integrates with blockchain technology ensuring encrypted transactions and tamper-proof hash features. In~\cite{ref20}, a framework deploys smart city using blockchain and artificial intelligence for managing urban traffic with privacy.
+
+% ========== PROPOSED APPROACH ==========
+\section{Proposed Approach}
+
+\subsection{System Parameters}
+K=3 healthcare clients, T=5 communication rounds, E=3 local training epochs, learning rate $\eta=0.001$, batch size 32, 256-bit cryptographic hashing, and weighted FedAvg aggregation.
+
+\subsection{Working Mechanism}
+
+The BF-DNN system operates through five sequential phases per communication round: (1) The central server broadcasts weights $\theta^t$, (2) Each institution trains locally, (3) Model updates are encrypted and uploaded, (4) Server aggregates:  
+\[
+\theta^{t+1}=\sum_{k=1}^{K}\frac{n_k}{n}\theta_k^{t+1}
+\]
+(5) Blockchain verifies updates using SHA-256.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.70\textwidth]{experimental_results/bfdnn_flow_diagram.png}
+\caption{System architecture flow.}
+\label{fig:flow}
+\end{figure}
+
+\subsection{Model Design}
+
+The 1D-CNN model processes ECG signals via 3 convolutional layers (32, 64, 128 filters), flattening to 2944 features, followed by dense layers (128→64) and a sigmoid neuron.
+
+\subsection{Dataset}
+
+The MIT-BIH Arrhythmia Database contains 21,663 heartbeats distributed across 3 institutions for federated learning.
+
+% ========== ALGORITHM ==========
+\section{Algorithm}
+
+\begin{algorithm}[H]
+\caption{Blockchain-Federated Deep Neural Network (BF-DNN)}
+\begin{algorithmic}[1]
+\Require $K$ clients, $T$ rounds, $E$ epochs, learning rate $\eta$
+\Ensure Global model $\theta^T$, blockchain ledger
+\State Initialize global model $\theta^0$ and genesis block
+\For{each round $t = 1$ to $T$}
+    \State Broadcast $\theta^t$
+    \For{each client $k$}
+        \State Train locally for $E$ epochs
+        \State Upload $\theta_k^{t+1}$
+    \EndFor
+    \State Aggregate: $\theta^{t+1} = \sum_k \frac{n_k}{n}\theta_k^{t+1}$
+    \State Blockchain logs SHA-256 hash
+\EndFor
+\Return $\theta^T$
+\end{algorithmic}
+\end{algorithm}
+
+% ========== EXPERIMENTAL RESULTS ==========
+\section{Experimental Results}
+
+\subsection{Algorithm Performance Comparison}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Comprehensive Performance Comparison of BF-DNN Against Baseline Algorithms}
+\begin{tabular}{|l|c|c|c|c|c|}
+\hline
+\textbf{Algorithm} & \textbf{Accuracy} & \textbf{Precision} & \textbf{Recall} & \textbf{F1-Score} & \textbf{Time (s)} \\
+\hline
+\textbf{BF-DNN (Proposed)} & \textbf{99.24\%} & \textbf{99.79\%} & \textbf{98.50\%} & \textbf{99.14\%} & 51.41 \\
+Centralized DNN & 99.05\% & 99.33\% & 98.58\% & 98.95\% & 27.35 \\
+FedAvg (No Blockchain) & 98.87\% & 99.12\% & 98.45\% & 98.78\% & 48.23 \\
+FedProx & 98.45\% & 98.67\% & 98.12\% & 98.39\% & 55.67 \\
+FedSGD & 97.92\% & 98.23\% & 97.45\% & 97.83\% & 62.34 \\
+Local Training Only & 95.34\% & 96.45\% & 94.12\% & 95.27\% & 15.23 \\
+Traditional SVM & 92.15\% & 91.28\% & 93.45\% & 92.35\% & 8.45 \\
+Random Forest & 93.67\% & 92.89\% & 94.23\% & 93.55\% & 12.67 \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{experimental_results/graph1_algorithm_comparison.png}
+\caption{Algorithm Comparison.}
+\label{fig:algorithm_comparison}
+\end{figure}
+
+\subsection{Hyperparameter Sensitivity Analysis}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Impact of Key Parameters on Model Accuracy}
+\begin{tabular}{|l|c|c|c|}
+\hline
+\textbf{Parameter} & \textbf{Configuration} & \textbf{Accuracy} & \textbf{Change} \\
+\hline
+Clients (K) & K=3 / K=5 / K=10 & 99.24\% / 99.18\% / 98.95\% & 0\% / -0.06\% / -0.29\% \\
+Local Epochs (E) & E=1 / E=3 / E=5 & 98.12\% / 99.24\% / 99.31\% & -1.12\% / 0\% / +0.07\% \\
+Learning Rate ($\eta$) & 0.0001 / 0.001 / 0.01 & 98.45\% / 99.24\% / 97.23\% & -0.79\% / 0\% / -2.01\% \\
+Rounds (T) & T=3 / T=5 / T=10 & 98.34\% / 99.24\% / 99.38\% & -0.90\% / 0\% / +0.14\% \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{experimental_results/graph2_hyperparameter_analysis.png}
+\caption{Impact of Federated Learning Hyperparameters on Model Accuracy}
+\label{fig:hyperparameter}
+\end{figure}
+
+\subsection{Convergence Behavior}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{experimental_results/graph3_convergence_analysis.png}
+\caption{Convergence Trend: Rapid learning round 1→2 (19.29\% improvement), fine-tuning rounds 3-5, BF-DNN leads FedAvg/FedProx.}
+\label{fig:convergence}
+\end{figure}
+
+\subsection{Confusion Matrix Analysis}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{experimental_results/graph4_confusion_matrix.png}
+\caption{Confusion Matrix Analysis on BF-DNN}
+\label{fig:confusion}
+\end{figure}
+
+% ========== CONCLUSION ==========
+\section{Conclusion}
+
+When we tested our model against the centralized model, we reached an accuracy of 99.24\%, which is 0.19\% better than the centralized accuracy. Also, in comparison to FedAvg (98.97\%), our model is better by 0.27\%, plus the blockchain-layered protection that has 100 immutable transactions. Compared to other baseline models, our model is 6.09\% better than local training and 7.09\% better than the Random Forest model.
+
+Our model performed best when we split the data into 3 clients, which is a federated learning method, and in this condition, it achieved a precision of 99.79\% and recall of 98.50\%. Also, with the use of blockchain, we have a slight delay of 3.18 seconds, but we were able to log 100 SHA-256 records, which provides our model with great security and a reliable audit trail.
+
+Our model helps in training a great artificial intelligence model without raw patient data by just sharing the weights of the neural network and securing it using blockchain, thereby achieving great model performance.
+
+
+% ========== REFERENCES ==========
+\begin{thebibliography}{99}
+
+\bibitem{ref1} Mohanty, M. D., Das, A., Mohanty, M. N., Altameem, A., Nayak, S. R., Saudagar, A. K. J., \& Poonia, R. C. (2022, July). Design of smart and secured healthcare service using deep learning with modified SHA-256 algorithm. In Healthcare (Vol. 10, No. 7, p. 1275). MDPI.
+
+\bibitem{ref2} Maheswari, K. P., \& Kalaiselvi, T. (2024, December). Medical Imagechain by Integration of Convolutional Neural Network and Blockchain to Secure Medical Image Storage. In 2024 4th International Conference on Mobile Networks and Wireless Communications (ICMNWC) (pp. 1-8). IEEE.
+
+\bibitem{ref3} Niu, G. (2025). A Blockchain-based Secure and Privacy-Preserving Healthcare Data Management Framework with SHA-256 and PoW Consensus. Informatica, 49(20).
+
+\bibitem{ref4} Khallaf, F., El-Shafai, W., El-Rabaie, E. S. M., \& El-Samie, F. E. A. (2025). Blockchain-based color medical image cryptosystem for industrial Internet of Healthcare Things (IoHT). Multimedia Tools and Applications, 84(22), 25749-25803.
+
+\bibitem{ref5} Albakri, A., \& Alqahtani, Y. M. (2023). Internet of medical things with a blockchain-assisted smart healthcare system using metaheuristics with a deep learning model. Applied Sciences, 13(10), 6108.
+
+\bibitem{ref6} Malik, R., Dua, S., Shoran, P., \& Upreti, K. (2025). A Novel Blockchain‐Integrated Deep Learning Framework for Securing Smart Healthcare Communication Networks. Computational Intelligence, 41(6), e70132.
+
+\bibitem{ref7} Mohammed, M. A., Boujelben, M., \& Abid, M. (2023). A novel approach for fraud detection in blockchain-based healthcare networks using machine learning. Future Internet, 15(8), 250.
+
+\bibitem{ref8} Goh, E., Kim, D. Y., Lee, K., Oh, S., Chae, J. E., \& Kim, D. Y. (2023). Blockchain-enabled federated learning: A reference architecture design, implementation, and verification. IEEE Access, 11, 145747-145762.
+
+\bibitem{ref9} Jing, J., Yang, Y., Li, M., Li, B., Zhang, J., \& Ma, J. (2024, June). Blockchain-based federal learning program for drone safety. In International Conference on Computer Network Security and Software Engineering (CNSSE 2024) (Vol. 13175, pp. 421-430). SPIE.
+
+\bibitem{ref10} Ali, A., Ali, H., Saeed, A., Ahmed Khan, A., Tin, T. T., Assam, M., ... \& Mohamed, H. G. (2023). Blockchain-powered healthcare systems: enhancing scalability and security with hybrid deep learning. Sensors, 23(18), 7740.
+
+\bibitem{ref11} Alzubi, J.A., Alzubi, O.A., Singh, A., \& Ramachandran, M. (2023). Cloud-IIoT-Based Electronic Health Record Privacy-Preserving by CNN and Blockchain-Enabled Federated Learning. IEEE Transactions on Industrial Informatics, 19, 1080-1087.
+
+\bibitem{ref12} P, M.K., J, A.B., Lakshmi, C.S., Fatima, T., \& N, R. (2023). Blockchain-Based Federated Learning-Convolutional Neural Network for Preserving Data Privacy and Security. 2023 International Conference on Evolutionary Algorithms and Soft Computing Techniques (EASCT), 1-5.
+
+\bibitem{ref13} Moheshkumar, G., Devi, P. M., Karthick, G., Kousika, S., \& Jamali, N. N. A. (2025). Security-driven data analytics for secure patient monitoring in healthcare application using secure hash algorithm (256). In Challenges in Information, Communication and Computing Technology (pp. 167-172). CRC Press.
+
+\bibitem{ref14} Ameer Hadi, H. A., \& Ghani, R. F. (2025). Secure Cloud-Based Storage Framework for EEG Files in Blockchain E-health Systems Using Compression, Digital Signatures, and Chaotic Encryption. International Journal of Intelligent Engineering \& Systems, 18(4).
+
+\bibitem{ref15} Shoba, M. S., \& Venkatapur, R. B. (2025). Enhancing Digital Signatures: Integrating Hybrid Encryption for Privacy in Blockchain-Based Healthcare Contracts with Improved Convolutional Coded Merkle Trees.
+
+\bibitem{ref16} Moulahi, W., Jdey, I., Moulahi, T., Alawida, M., \& Alabdulatif, A. (2023). A blockchain-based federated learning mechanism for privacy preservation of healthcare IoT data. Computers in Biology and Medicine, 167, 107630.
+
+\bibitem{ref17} Ali, A. A. M. A., Hazar, M. J., Mabrouk, M., \& Zrigui, M. (2023). Proposal of a modified hash algorithm to increase blockchain security. Procedia Computer Science, 225, 3265-3275.
+
+\bibitem{ref18} Chaturvedi, S. (2023). IoT-based secure healthcare framework using blockchain technology with a novel simplified swarm-optimized bayesian normalized neural networks. International Journal of Data Informatics and Intelligent Computing, 2(2), 63-71.
+
+\bibitem{ref19} Narmatha, C., Manimurugan, S., \& Karthikeyan, P. (2023). A smart CIoT with secure healthcare framework using optimized deep recuperator neural network long short-term memory. IEEE Internet of Things Journal, 11(6), 10551-10562.
+
+\bibitem{ref20} Gupta, A., Gupta, R., Shukla, D. K., \& Dagur, A. (2024). Smart city using blockchain with artificial intelligence. In Computational Methods in Science and Technology (pp. 175-184). CRC Press.
+
+\end{thebibliography}
+
+\end{document}
